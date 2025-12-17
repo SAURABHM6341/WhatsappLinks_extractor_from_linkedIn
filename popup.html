@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scanner</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Feed Scanner</h1>
+      <div class="small">Post → Comments → Next</div>
+    </header>
+
+    <section class="controls">
+      <label>Post selector
+        <input id="sel-post" placeholder="article" />
+      </label>
+
+      <label>Max posts
+        <input id="max-posts" type="number" min="1" step="1" />
+      </label>
+
+      <label>Max comments/post
+        <input id="max-comments" type="number" min="0" step="1" />
+      </label>
+
+      <div class="buttons">
+        <button id="btn-start">Start</button>
+        <button id="btn-stop">Stop</button>
+        <button id="btn-scan">Quick scan</button>
+      </div>
+    </section>
+
+    <section class="status-row">
+      <div id="status">Status: idle</div>
+      <div id="summary">0 posts • 0 comments • 0 links</div>
+    </section>
+
+    <div id="progress" class="progress"><div id="progress-bar"></div></div>
+
+    <section class="list-wrap">
+      <div class="list" id="list"></div>
+    </section>
+
+    <footer>
+      <button id="btn-export">Export CSV</button>
+      <button id="btn-clear">Clear</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

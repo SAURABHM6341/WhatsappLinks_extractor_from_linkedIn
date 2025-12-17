@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn WhatsApp Link Extractor",
+  "version": "1.1.0",
+  "description": "Extracts WhatsApp links from LinkedIn posts (feed, profiles, search). Safe scanning, conservative clicks, live progress.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.linkedin.com/*",
+    "*://linkedin.com/*",
+    "*://*.lnkd.in/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WA Startup Groups"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.linkedin.com/*",
+        "*://linkedin.com/*",
+        "*://*.lnkd.in/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
